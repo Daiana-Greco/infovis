@@ -1,31 +1,525 @@
 
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Infovis | Visualización de datos</title>
+
+  <!-- Tipografía -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ESTILOS CSS -->
+  <style>
+
+    /* CONFIGURACIÓN GENERAL */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      background: #f3f5f9;
+      color: #263445;
+      line-height: 1.6;
+    }
+
+    /* ENCABEZADO */
+    header {
+      background: linear-gradient(135deg, #172b4d, #315b85);
+      color: white;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    header h1 {
+      font-size: 2.7rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+      letter-spacing: -1.5px;
+    }
+
+    header p {
+      color: #dce7f2;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .header-tag {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 6px 15px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 30px;
+      font-size: .8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* NAVEGACIÓN */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(10px);
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    }
+
+    nav a {
+      display: inline-block;
+      text-decoration: none;
+      color: #315b85;
+      font-size: .85rem;
+      font-weight: 600;
+      margin: 5px 13px;
+      transition: color .2s;
+    }
+
+    nav a:hover {
+      color: #e67e22;
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    main {
+      max-width: 1200px;
+      margin: 45px auto;
+      padding: 0 22px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .intro h2 {
+      color: #172b4d;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      color: #718096;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    /* TARJETAS DE VISUALIZACIÓN */
+    section {
+      background: white;
+      padding: 32px;
+      margin-bottom: 30px;
+      border-radius: 16px;
+      box-shadow: 0 5px 22px rgba(30,50,80,.06);
+      scroll-margin-top: 90px;
+      transition: box-shadow .3s;
+    }
+
+    section:hover {
+      box-shadow: 0 8px 28px rgba(30,50,80,.10);
+    }
+
+    section h2 {
+      color: #23466a;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      padding-bottom: 13px;
+      border-bottom: 2px solid #edf1f5;
+    }
+
+    section p {
+      color: #718096;
+      font-size: .95rem;
+      margin: 15px 0 25px;
+    }
+
+    /* ETIQUETA DE SECCIÓN */
+    .section-number {
+      color: #e67e22;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* OBJETO SVG */
+    object {
+      display: block;
+      width: 100%;
+      min-height: 350px;
+      border: none;
+      margin: 15px auto;
+    }
+
+    /* SVG BUMP CHART */
+    .svg-container {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .svg-container svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: auto;
+    }
+
+    /* FLOURISH */
+    .flourish-embed {
+      width: 100%;
+      min-height: 400px;
+    }
+
+    /* DATAWRAPPER */
+    #datawrapper-vis-Rgthz {
+      width: 100%;
+      min-height: 428px;
+    }
+
+    #datawrapper-vis-Rgthz iframe {
+      width: 100%;
+      border: none;
+    }
+
+    /* PIE DE PÁGINA */
+    footer {
+      background: #172b4d;
+      color: #dce7f2;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 55px;
+    }
+
+    footer p {
+      margin: 5px 0;
+      font-size: .85rem;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+
+      header {
+        padding: 45px 15px;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      header p {
+        font-size: .95rem;
+      }
+
+      nav {
+        padding: 10px 5px;
+      }
+
+      nav a {
+        font-size: .75rem;
+        margin: 5px 7px;
+      }
+
+      main {
+        margin: 25px auto;
+        padding: 0 12px;
+      }
+
+      .intro h2 {
+        font-size: 1.45rem;
+      }
+
+      section {
+        padding: 20px 15px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+      }
+
+      section h2 {
+        font-size: 1.2rem;
+      }
+
+      section p {
+        font-size: .88rem;
+      }
+
+      object {
+        min-height: 260px;
+      }
+
+      .svg-container svg {
+        min-width: 650px;
+      }
+
+      .flourish-embed {
+        min-height: 350px;
+      }
+    }
+
+  </style>
+</head>
+
 <body>
 
+  <!-- ENCABEZADO -->
   <header>
+
+    <span class="header-tag">Proyecto académico</span>
+
     <h1>Data Visualization</h1>
-    <p>Exploración visual y análisis de datos</p>
+
+    <p>Exploración, análisis y visualización de datos</p>
+
   </header>
 
+
+  <!-- MENÚ DE NAVEGACIÓN -->
   <nav>
+
     <a href="#sankey">Sankey</a>
+
     <a href="#bumpchart">Bump Chart</a>
+
     <a href="#flourish">Flourish</a>
+
     <a href="#fn">FN</a>
+
     <a href="#datawrapper">Datawrapper</a>
+
   </nav>
 
+
+  <!-- CONTENIDO -->
   <main>
 
+    <div class="intro">
+
+      <h2>Visualizaciones</h2>
+
+      <p>
+        Una colección de representaciones gráficas para explorar
+        diferentes datos, relaciones y tendencias mediante
+        herramientas de visualización interactiva.
+      </p>
+
+    </div>
+
+
+    <!-- 1. SANKEY -->
     <section id="sankey">
+
+      <span class="section-number">Visualización 01</span>
+
       <h2>Diagrama Sankey</h2>
-      <p>Visualización de flujos y relaciones entre categorías.</p>
+
+      <p>
+        Representación de flujos y relaciones entre diferentes
+        categorías mediante conexiones de distinto grosor.
+      </p>
 
       <object
         data="https://daiana-greco.github.io/infovis/sandkey.svg"
         type="image/svg+xml"
         aria-label="Diagrama Sankey">
+
+        Tu navegador no puede mostrar este gráfico.
+
       </object>
+
     </section>
+
+
+    <!-- 2. BUMP CHART -->
+    <section id="bumpchart">
+
+      <span class="section-number">Visualización 02</span>
+
+      <h2>Bump Chart</h2>
+
+      <p>
+        Evolución de los ingresos de diferentes formatos
+        de la industria musical a través del tiempo.
+      </p>
+
+      <div class="svg-container">
+
+        <!-- PEGAR AQUÍ EL SVG ORIGINAL COMPLETO DEL BUMP CHART -->
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="805"
+             height="600"
+             viewBox="0 0 805 600"
+             role="img"
+             aria-label="Bump Chart de ingresos musicales">
+
+          <!-- Reemplazar este ejemplo por el SVG original completo -->
+
+          <rect width="805" height="600" fill="#FFFFFF"/>
+
+          <text x="402" y="290"
+                text-anchor="middle"
+                font-family="Arial"
+                font-size="18"
+                fill="#718096">
+            Pegá aquí el SVG original del Bump Chart
+          </text>
+
+        </svg>
+
+      </div>
+
+    </section>
+
+
+    <!-- 3. FLOURISH -->
+    <section id="flourish">
+
+      <span class="section-number">Visualización 03</span>
+
+      <h2>Flourish</h2>
+
+      <p>
+        Visualización interactiva realizada con Flourish
+        para explorar los datos y sus principales patrones.
+      </p>
+
+      <div class="flourish-embed flourish-chart"
+           data-src="visualisation/31070035">
+
+        <script src="https://public.flourish.studio/resources/embed.js"></script>
+
+        <noscript>
+
+          <img
+            src="https://public.flourish.studio/visualisation/31070035/thumbnail"
+            width="100%"
+            alt="Gráfico interactivo de Flourish">
+
+        </noscript>
+
+      </div>
+
+      <div class="flourish-fallback"
+           data-for="visualisation/31070035">
+
+        <a href="https://public.flourish.studio/visualisation/31070035/visualisation.json?ref=embed-script">
+          Consultar visualización
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- 4. FN EN BUMP CHART -->
+    <section id="fn">
+
+      <span class="section-number">Visualización 04</span>
+
+      <h2>FN en Bump Chart</h2>
+
+      <p>
+        Visualización complementaria de datos mediante
+        un gráfico de evolución de posiciones.
+      </p>
+
+      <div class="flourish-embed flourish-chart"
+           data-src="visualisation/31070400">
+
+        <script src="https://public.flourish.studio/resources/embed.js"></script>
+
+        <noscript>
+
+          <img
+            src="https://public.flourish.studio/visualisation/31070400/thumbnail"
+            width="100%"
+            alt="FN en Bump Chart">
+
+        </noscript>
+
+      </div>
+
+      <div class="flourish-fallback"
+           data-for="visualisation/31070400">
+
+        <a href="https://public.flourish.studio/visualisation/31070400/visualisation.json?ref=embed-script">
+          Consultar visualización
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- 5. DATAWRAPPER -->
+    <section id="datawrapper">
+
+      <span class="section-number">Visualización 05</span>
+
+      <h2>Datawrapper</h2>
+
+      <p>
+        Gráfico de rangos sobre las preferencias de
+        hombres y mujeres en los ingredientes de pizza.
+      </p>
+
+      <div id="datawrapper-vis-Rgthz">
+
+        <script
+          type="text/javascript"
+          defer
+          src="https://datawrapper.dwcdn.net/Rgthz/embed.js"
+          charset="utf-8"
+          data-target="#datawrapper-vis-Rgthz">
+        </script>
+
+        <noscript>
+
+          <img
+            src="https://datawrapper.dwcdn.net/Rgthz/full.png"
+            alt="What Toppings Do Men and Women Choose for Their Pizza? (Gráfico de rangos)"
+            width="100%">
+
+        </noscript>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+
+    <p><strong>Data Visualization</strong></p>
+
+    <p>Proyecto de visualización de datos | 2026</p>
+
+  </footer>
+
+</body>
+</html>
+
 
     <section id="bumpchart">
       <h2>Bump Chart</h2>
