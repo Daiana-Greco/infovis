@@ -1,0 +1,306 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>De "Buen día mami" a "Ma, me transferís" | InfoVis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #fdfafb;
+      --bg-card: #ffffff;
+      --rosa-principal: #ec407a;
+      --rosa-suave: #fce4ec;
+      --teal-principal: #00838f;
+      --teal-suave: #e0f7fa;
+      --texto-principal: #23272f;
+      --texto-secundario: #5a6270;
+      --borde-suave: #efe6ea;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--texto-principal);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--rosa-suave) 0%, #ffffff 50%, var(--teal-suave) 100%);
+      border-bottom: 1px solid var(--borde-suave);
+      padding: 4rem 1.5rem 3.5rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal-principal);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 131, 143, 0.25);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.2;
+      max-width: 820px;
+      margin: 0 auto 1rem;
+      color: var(--texto-principal);
+    }
+
+    header h1 .rosa {
+      color: var(--rosa-principal);
+    }
+
+    header h1 .teal {
+      color: var(--teal-principal);
+    }
+
+    header p.subtitulo {
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      font-size: 1.08rem;
+      color: var(--texto-secundario);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--borde-suave);
+      border-radius: 14px;
+      padding: 1rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .kpi-num {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--texto-principal);
+    }
+
+    .kpi-num.rosa { color: var(--rosa-principal); }
+    .kpi-num.teal { color: var(--teal-principal); }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--texto-secundario);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .intro-box {
+      background: var(--bg-card);
+      border-left: 4px solid var(--rosa-principal);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+    }
+
+    .intro-box p {
+      color: var(--texto-secundario);
+      font-size: 0.98rem;
+    }
+
+    .chart-section {
+      background: var(--bg-card);
+      border: 1px solid var(--borde-suave);
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 8px 24px rgba(35, 39, 47, 0.04);
+    }
+
+    .chart-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .chart-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--rosa-principal);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .chart-header h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--texto-principal);
+      margin-bottom: 0.45rem;
+    }
+
+    .chart-header p {
+      font-size: 0.95rem;
+      color: var(--texto-secundario);
+    }
+
+    .embed-wrapper {
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .placeholder-slot {
+      border: 2px dashed #d5dce4;
+      background: #fafbfc;
+      border-radius: 12px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--texto-secundario);
+      font-size: 0.92rem;
+    }
+
+    .placeholder-slot strong {
+      color: var(--teal-principal);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem 3rem;
+      border-top: 1px solid var(--borde-suave);
+      font-size: 0.86rem;
+      color: var(--texto-secundario);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">Visualización de Datos Personales · ECD 2026</span>
+    <h1>De <span class="rosa">“Buen día mami”</span> a <span class="teal">“Ma, me transferís”</span></h1>
+    <p class="subtitulo">
+      Evolución del chat de WhatsApp entre madre e hijo (2023–2026): cómo 15.529 mensajes retratan el paso de la primaria a la secundaria y los primeros pasos hacia la autonomía.
+    </p>
+
+    <div class="kpis">
+      <div class="kpi-card">
+        <span class="kpi-num">15.529</span>
+        <span class="kpi-label">Mensajes analizados</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-num rosa">65,6 %</span>
+        <span class="kpi-label">Enviados por Mami</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-num teal">34,4 %</span>
+        <span class="kpi-label">Enviados por Bautuno</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-num">2023–2026</span>
+        <span class="kpi-label">39 meses de conversación</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-box">
+      <p>
+        <strong>Sobre los datos:</strong> Este proyecto analiza el historial completo del chat personal entre <strong>Mami</strong> y <strong>Bautuno</strong> entre octubre de 2023 y diciembre de 2026. Todos los mensajes fueron anonimizados y clasificados en 9 categorías temáticas para observar cómo cambia el vínculo cotidiano a medida que crece.
+      </p>
+    </section>
+
+    <!-- GRÁFICO 1: DATAWRAPPER (YA INCRUSTADO) -->
+    <section class="chart-section" id="grafico-1">
+      <div class="chart-header">
+        <span class="chart-tag">01 · Evolución temática (Datawrapper)</span>
+        <h2>¿Cómo cambió aquello de lo que hablamos entre 2023 y 2026?</h2>
+        <p>
+          Mientras los saludos afectuosos y las charlas sueltas pierden peso relativo, ganan terreno la escuela, el deporte y los pedidos de transferencias.
+        </p>
+      </div>
+      <div class="embed-wrapper">
+        <div style="min-height:376px" id="datawrapper-vis-6lv6p"><script type="text/javascript" defer src="https://datawrapper.dwcdn.net/6lv6p/embed.js" charset="utf-8" data-target="#datawrapper-vis-6lv6p"></script><noscript><img src="https://datawrapper.dwcdn.net/6lv6p/full.png" alt="De que hablabamos y de que hablamos? (Stacked Bars)" /></noscript></div>
+      </div>
+    </section>
+
+    <!-- GRÁFICO 2: FLOURISH -->
+    <section class="chart-section" id="grafico-2">
+      <div class="chart-header">
+        <span class="chart-tag">02 · Volumen e iniciativa en el tiempo (Flourish)</span>
+        <h2>¿Cuánto creció nuestra conversación a medida que Bautuno creció?</h2>
+        <p>
+          Evolución mensual de mensajes enviados por Mami y Bautuno junto con hitos clave de su etapa escolar y deportiva.
+        </p>
+      </div>
+      <div class="embed-wrapper">
+        <!-- PEGÁ ACÁ EL CÓDIGO IFRAME DE FLOURISH -->
+        <div class="placeholder-slot">
+          Espacio reservado para el gráfico interactivo de <strong>Flourish</strong>.<br />
+          Reemplazá este bloque por tu código <code>&lt;iframe&gt;</code> publicado.
+        </div>
+      </div>
+    </section>
+
+    <!-- GRÁFICO 3: RAWGRAPHS -->
+    <section class="chart-section" id="grafico-3">
+      <div class="chart-header">
+        <span class="chart-tag">03 · Anatomía del intercambio (RAWGraphs)</span>
+        <h2>¿Quién inicia cada tema y en qué formato nos comunicamos?</h2>
+        <p>
+          Flujo entre emisor, categoría temática y formato del mensaje (texto, multimedia/audio o enlace).
+        </p>
+      </div>
+      <div class="embed-wrapper">
+        <!-- PEGÁ ACÁ EL SVG O IMAGEN EXPORTADA DE RAWGRAPHS -->
+        <div class="placeholder-slot">
+          Espacio reservado para la visualización de <strong>RAWGraphs</strong>.<br />
+          Integrá acá el archivo <code>.svg</code> o <code>&lt;img&gt;</code> generado.
+        </div>
+      </div>
+    </section>
+
+    <!-- GRÁFICO 4: TABLEAU / POWER BI -->
+    <section class="chart-section" id="grafico-4">
+      <div class="chart-header">
+        <span class="chart-tag">04 · Rutina diaria y horaria (Tableau / Power BI)</span>
+        <h2>¿A qué hora y qué días ocurre nuestra vida cotidiana en el chat?</h2>
+        <p>
+          Distribución de mensajes según día de la semana y franja horaria a lo largo de los años.
+        </p>
+      </div>
+      <div class="embed-wrapper">
+        <!-- PEGÁ ACÁ EL CÓDIGO EMBED DE TABLEAU PUBLIC O POWER BI -->
+        <div class="placeholder-slot">
+          Espacio reservado para el tablero de <strong>Tableau / Power BI</strong>.<br />
+          Reemplazá este bloque por tu código de inserción.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Proyecto desarrollado por <strong>Daiana Greco</strong> · Especialización en Ciencia de Datos (ITBA) · 2026
+  </footer>
+
+</body>
+</html>
