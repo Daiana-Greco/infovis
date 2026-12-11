@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preferencia por Ingrediente — Visualización Interactiva</title>
+  <!-- Fuente Inter para tipografía limpia y legible -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+  <!-- Encabezado principal -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full mb-1">
+          <span>Dataset · 19 Ingredientes</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          Preferencia por Ingrediente
+        </h1>
+        <p class="text-sm text-slate-500">
+          Comparativa interactiva por segmento (Total, Hombre y Mujer) lista para publicar en GitHub Pages.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <button
+          id="resetFiltersBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 rounded-xl transition cursor-pointer"
+        >
+          <span>Restablecer filtros</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Tarjetas KPI de resumen -->
+    <section aria-label="Indicadores clave" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Ingrediente Líder (Total)</p>
+        <p id="kpiLeaderName" class="mt-1.5 text-xl font-bold text-slate-900 truncate">—</p>
+        <p id="kpiLeaderVal" class="mt-0.5 text-sm text-amber-700 font-semibold">—</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Promedio General (Total)</p>
+        <p id="kpiAvgTotal" class="mt-1.5 text-xl font-bold text-slate-900">—</p>
+        <p id="kpiRangeInfo" class="mt-0.5 text-sm text-slate-500">—</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Mayor Ventaja Hombre</p>
+        <p id="kpiMaleGapName" class="mt-1.5 text-xl font-bold text-blue-700 truncate">—</p>
+        <p id="kpiMaleGapVal" class="mt-0.5 text-sm text-slate-600">—</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Mayor Ventaja Mujer</p>
+        <p id="kpiFemaleGapName" class="mt-1.5 text-xl font-bold text-rose-600 truncate">—</p>
+        <p id="kpiFemaleGapVal" class="mt-0.5 text-sm text-slate-600">—</p>
+      </div>
+    </section>
+
+    <!-- Panel de controles interactivos -->
+    <section aria-label="Controles del gráfico" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Filtros de series -->
+        <div class="space-y-1.5">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Series visibles en el gráfico
+          </span>
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Activar o desactivar series">
+            <button
+              type="button"
+              data-series="total"
+              class="series-toggle inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border transition cursor-pointer bg-slate-900 text-white border-slate-900"
+              aria-pressed="true"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span>Total</span>
+            </button>
+
+            <button
+              type="button"
+              data-series="male"
+              class="series-toggle inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border transition cursor-pointer bg-blue-50 text-blue-800 border-blue-200"
+              aria-pressed="true"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+              <span>Hombre (Male)</span>
+            </button>
+
+            <button
+              type="button"
+              data-series="female"
+              class="series-toggle inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border transition cursor-pointer bg-rose-50 text-rose-800 border-rose-200"
+              aria-pressed="true"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span>Mujer (Female)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Búsqueda y ordenamiento -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+          <div class="flex-1 sm:w-56">
+            <label for="searchInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+              Buscar ingrediente
+            </label>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Ej. Mushrooms, Onion, Beef..."
+              class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition"
+            />
+          </div>
+
+          <div class="flex-1 sm:w-56">
+            <label for="sortSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+              Ordenar por
+            </label>
+            <select
+              id="sortSelect"
+              class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition cursor-pointer"
+            >
+              <option value="total_desc">Total (mayor a menor)</option>
+              <option value="male_desc">Hombre (mayor a menor)</option>
+              <option value="female_desc">Mujer (mayor a menor)</option>
+              <option value="gap_abs_desc">Brecha de género (mayor diferencia)</option>
+              <option value="gap_male_desc">Ventaja Hombre (Hombre − Mujer)</option>
+              <option value="gap_female_desc">Ventaja Mujer (Mujer − Hombre)</option>
+              <option value="name_asc">Nombre (A–Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de estado del filtro -->
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <span id="resultCountLabel">Mostrando 19 de 19 ingredientes</span>
+        <span>Tip: hacé clic en las etiquetas de la leyenda para alternar series directamente.</span>
+      </div>
+    </section>
+
+    <!-- Contenedor principal del gráfico -->
+    <section aria-label="Gráfico de barras comparativo" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Comparativa por Ingrediente</h2>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Valores registrados para Total, Hombre y Mujer en cada topping.
+          </p>
+        </div>
+      </div>
+
+      <!-- Estado vacío si el filtro no encuentra coincidencias -->
+      <div id="emptyState" class="hidden py-14 text-center space-y-3">
+        <p class="text-base font-semibold text-slate-700">No se encontraron ingredientes con ese filtro</p>
+        <p class="text-sm text-slate-500">Probá con otro término o restablecé los filtros activos.</p>
+        <button
+          id="emptyResetBtn"
+          type="button"
+          class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition cursor-pointer"
+        >
+          Ver todos los ingredientes
+        </button>
+      </div>
+
+      <!-- Wrapper responsivo del canvas -->
+      <div id="chartWrapper" class="relative w-full h-[440px] sm:h-[520px] lg:h-[560px]">
+        <canvas id="toppingsChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Tabla de datos detallada y accesible -->
+    <section aria-label="Tabla de datos detallada" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div class="px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Detalle de Datos y Brecha</h2>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Brecha calculada como Hombre menos Mujer (valores positivos favorecen a Hombre; negativos, a Mujer).
+          </p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+            <tr>
+              <th scope="col" class="px-4 sm:px-6 py-3 text-left font-semibold">#</th>
+              <th scope="col" class="px-4 sm:px-6 py-3 text-left font-semibold">Topping</th>
+              <th scope="col" class="px-4 sm:px-6 py-3 text-right font-semibold">Total</th>
+              <th scope="col" class="px-4 sm:px-6 py-3 text-right font-semibold">Male</th>
+              <th scope="col" class="px-4 sm:px-6 py-3 text-right font-semibold">Female</th>
+              <th scope="col" class="px-4 sm:px-6 py-3 text-right font-semibold">Brecha (M − F)</th>
+            </tr>
+          </thead>
+          <tbody id="dataTableBody" class="divide-y divide-slate-100 bg-white">
+            <!-- Filas generadas dinámicamente -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Visualización interactiva · Preferencia por Ingrediente (19 registros)</span>
+      <span>Listo para alojar en GitHub Pages como <code>index.html</code></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Dataset exacto solicitado por el usuario (19 ingredientes)
+      const RAW_DATA = [
+        { topping: 'Mushrooms', total: 65, male: 63, female: 68 },
+        { topping: 'Onion', total: 62, male: 62, female: 63 },
+        { topping: 'Ham', total: 61, male: 66, female: 56 },
+        { topping: 'Peppers', total: 60, male: 63, female: 57 },
+        { topping: 'Chicken', total: 56, male: 60, female: 52 },
+        { topping: 'Pepperoni', total: 56, male: 66, female: 46 },
+        { topping: 'Tomato', total: 51, male: 49, female: 54 },
+        { topping: 'Bacon', total: 49, male: 56, female: 43 },
+        { topping: 'Pineapple', total: 42, male: 40, female: 44 },
+        { topping: 'Sweetcorn', total: 42, male: 38, female: 46 },
+        { topping: 'Beef', total: 36, male: 47, female: 26 },
+        { topping: 'Olives', total: 33, male: 33, female: 32 },
+        { topping: 'Chillies', total: 31, male: 42, female: 22 },
+        { topping: 'Jalapenos', total: 30, male: 39, female: 21 },
+        { topping: 'Spinach', total: 26, male: 20, female: 32 },
+        { topping: 'Pork', total: 25, male: 34, female: 17 },
+        { topping: 'Tuna', total: 22, male: 23, female: 21 },
+        { topping: 'Anchovies', total: 18, male: 21, female: 15 },
+        { topping: 'Something else', total: 11, male: 12, female: 10 },
+      ].map((item) => ({
+        ...item,
+        gap: item.male - item.female,
+        absGap: Math.abs(item.male - item.female),
+      }));
+
+      // Estado interactivo de la aplicación
+      const state = {
+        search: '',
+        sortBy: 'total_desc',
+        visibleSeries: {
+          total: true,
+          male: true,
+          female: true,
+        },
+      };
+
+      // Referencias del DOM
+      const searchInput = document.getElementById('searchInput');
+      const sortSelect = document.getElementById('sortSelect');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+      const seriesButtons = Array.from(document.querySelectorAll('.series-toggle'));
+      const resultCountLabel = document.getElementById('resultCountLabel');
+      const emptyState = document.getElementById('emptyState');
+      const chartWrapper = document.getElementById('chartWrapper');
+      const dataTableBody = document.getElementById('dataTableBody');
+
+      // KPIs
+      const kpiLeaderName = document.getElementById('kpiLeaderName');
+      const kpiLeaderVal = document.getElementById('kpiLeaderVal');
+      const kpiAvgTotal = document.getElementById('kpiAvgTotal');
+      const kpiRangeInfo = document.getElementById('kpiRangeInfo');
+      const kpiMaleGapName = document.getElementById('kpiMaleGapName');
+      const kpiMaleGapVal = document.getElementById('kpiMaleGapVal');
+      const kpiFemaleGapName = document.getElementById('kpiFemaleGapName');
+      const kpiFemaleGapVal = document.getElementById('kpiFemaleGapVal');
+
+      let chartInstance = null;
+
+      /**
+       * Calcula y renderiza las tarjetas KPI basadas en el dataset completo.
+       */
+      function renderKPIs(dataset) {
+        if (!dataset.length) return;
+
+        const sortedByTotal = [...dataset].sort((a, b) => b.total - a.total);
+        const leader = sortedByTotal[0];
+        const lowest = sortedByTotal[sortedByTotal.length - 1];
+
+        const sumTotal = dataset.reduce((acc, row) => acc + row.total, 0);
+        const avgTotal = (sumTotal / dataset.length).toFixed(2).replace('.', ',');
+
+        const sortedByMaleGap = [...dataset].sort((a, b) => b.gap - a.gap);
+        const topMaleGap = sortedByMaleGap[0];
+
+        const sortedByFemaleGap = [...dataset].sort((a, b) => a.gap - b.gap);
+        const topFemaleGap = sortedByFemaleGap[0];
+
+        kpiLeaderName.textContent = leader.topping;
+        kpiLeaderVal.textContent = `Total: ${leader.total} (H: ${leader.male} · M: ${leader.female})`;
+
+        kpiAvgTotal.textContent = avgTotal;
+        kpiRangeInfo.textContent = `Mín: ${lowest.topping} (${lowest.total}) · Máx: ${leader.topping} (${leader.total})`;
+
+        kpiMaleGapName.textContent = topMaleGap.topping;
+        kpiMaleGapVal.textContent = `+${topMaleGap.gap} pts (H ${topMaleGap.male} vs M ${topMaleGap.female})`;
+
+        const femaleAdvantage = Math.abs(topFemaleGap.gap);
+        kpiFemaleGapName.textContent = topFemaleGap.topping;
+        kpiFemaleGapVal.textContent = `+${femaleAdvantage} pts (M ${topFemaleGap.female} vs H ${topFemaleGap.male})`;
+      }
+
+      /**
+       * Filtra y ordena los datos según el estado actual.
+       */
+      function getProcessedData() {
+        const query = state.search.trim().toLowerCase();
+
+        const filtered = RAW_DATA.filter((item) =>
+          item.topping.toLowerCase().includes(query)
+        );
+
+        const comparators = {
+          total_desc: (a, b) => b.total - a.total || a.topping.localeCompare(b.topping),
+          male_desc: (a, b) => b.male - a.male || a.topping.localeCompare(b.topping),
+          female_desc: (a, b) => b.female - a.female || a.topping.localeCompare(b.topping),
+          gap_abs_desc: (a, b) => b.absGap - a.absGap || b.total - a.total,
+          gap_male_desc: (a, b) => b.gap - a.gap || b.male - a.male,
+          gap_female_desc: (a, b) => a.gap - b.gap || b.female - a.female,
+          name_asc: (a, b) => a.topping.localeCompare(b.topping),
+        };
+
+        const comparator = comparators[state.sortBy] || comparators.total_desc;
+        return [...filtered].sort(comparator);
+      }
+
+      /**
+       * Actualiza el aspecto visual de los botones de toggle de series.
+       */
+      function syncSeriesButtons() {
+        seriesButtons.forEach((btn) => {
+          const key = btn.getAttribute('data-series');
+          const active = Boolean(state.visibleSeries[key]);
+          btn.setAttribute('aria-pressed', String(active));
+
+          if (!active) {
+            btn.className =
+              'series-toggle inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border transition cursor-pointer bg-white text-slate-400 border-slate-200 line-through opacity-70';
+            return;
+          }
+
+          if (key === 'total') {
+            btn.className =
+              'series-toggle inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border transition cursor-pointer bg-slate-900 text-white border-slate-900';
+          } else if (key === 'male') {
+            btn.className =
+              'series-toggle inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border transition cursor-pointer bg-blue-50 text-blue-800 border-blue-200';
+          } else if (key === 'female') {
+            btn.className =
+              'series-toggle inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border transition cursor-pointer bg-rose-50 text-rose-800 border-rose-200';
+          }
+        });
+      }
+
+      /**
+       * Construye los datasets activos para Chart.js.
+       */
+      function buildChartDatasets(rows) {
+        const datasets = [];
+
+        if (state.visibleSeries.total) {
+          datasets.push({
+            key: 'total',
+            label: 'Total',
+            data: rows.map((r) => r.total),
+            backgroundColor: 'rgba(15, 23, 42, 0.88)',
+            hoverBackgroundColor: 'rgba(15, 23, 42, 1)',
+            borderColor: 'rgba(15, 23, 42, 1)',
+            borderWidth: 1,
+            borderRadius: 6,
+            maxBarThickness: 28,
+          });
+        }
+
+        if (state.visibleSeries.male) {
+          datasets.push({
+            key: 'male',
+            label: 'Hombre (Male)',
+            data: rows.map((r) => r.male),
+            backgroundColor: 'rgba(37, 99, 235, 0.85)',
+            hoverBackgroundColor: 'rgba(37, 99, 235, 1)',
+            borderColor: 'rgba(37, 99, 235, 1)',
+            borderWidth: 1,
+            borderRadius: 6,
+            maxBarThickness: 28,
+          });
+        }
+
+        if (state.visibleSeries.female) {
+          datasets.push({
+            key: 'female',
+            label: 'Mujer (Female)',
+            data: rows.map((r) => r.female),
+            backgroundColor: 'rgba(244, 63, 94, 0.85)',
+            hoverBackgroundColor: 'rgba(244, 63, 94, 1)',
+            borderColor: 'rgba(244, 63, 94, 1)',
+            borderWidth: 1,
+            borderRadius: 6,
+            maxBarThickness: 28,
+          });
+        }
+
+        return datasets;
+      }
+
+      /**
+       * Crea o actualiza la instancia de Chart.js de forma segura.
+       */
+      function renderChart(rows) {
+        if (!rows.length) {
+          chartWrapper.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        chartWrapper.classList.remove('hidden');
+
+        const labels = rows.map((r) => r.topping);
+        const datasets = buildChartDatasets(rows);
+        const isMobile = window.innerWidth < 640;
+
+        const config = {
+          type: 'bar',
+          data: {
+            labels,
+            datasets,
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+              mode: 'index',
+              intersect: false,
+            },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: {
+                  usePointStyle: true,
+                  pointStyle: 'circle',
+                  padding: 16,
+                  font: {
+                    family: 'Inter, system-ui, sans-serif',
+                    size: 12,
+                    weight: '600',
+                  },
+                },
+                onClick: (_event, legendItem) => {
+                  const dataset = datasets[legendItem.datasetIndex];
+                  if (dataset && dataset.key) {
+                    state.visibleSeries[dataset.key] = !state.visibleSeries[dataset.key];
+                    updateUI();
+                  }
+                },
+              },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                padding: 12,
+                cornerRadius: 10,
+                titleFont: {
+                  family: 'Inter, system-ui, sans-serif',
+                  size: 13,
+                  weight: '700',
+                },
+                bodyFont: {
+                  family: 'Inter, system-ui, sans-serif',
+                  size: 12,
+                },
+                callbacks: {
+                  afterBody: (items) => {
+                    if (!items.length) return '';
+                    const idx = items[0].dataIndex;
+                    const row = rows[idx];
+                    if (!row) return '';
+                    const gapText =
+                      row.gap > 0
+                        ? `Brecha: +${row.gap} a favor de Hombre`
+                        : row.gap < 0
+                        ? `Brecha: +${Math.abs(row.gap)} a favor de Mujer`
+                        : 'Brecha: 0 (sin diferencia)';
+                    return `\n${gapText}`;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: {
+                grid: {
+                  display: false,
+                },
+                ticks: {
+                  maxRotation: isMobile ? 65 : 35,
+                  minRotation: isMobile ? 45 : 0,
+                  autoSkip: false,
+                  font: {
+                    family: 'Inter, system-ui, sans-serif',
+                    size: isMobile ? 10 : 12,
+                    weight: '500',
+                  },
+                  color: '#334155',
+                },
+              },
+              y: {
+                beginAtZero: true,
+                suggestedMax: 75,
+                grid: {
+                  color: 'rgba(148, 163, 184, 0.18)',
+                },
+                ticks: {
+                  font: {
+                    family: 'Inter, system-ui, sans-serif',
+                    size: 12,
+                  },
+                  color: '#64748b',
+                },
+              },
+            },
+          },
+        };
+
+        try {
+          if (chartInstance) {
+            chartInstance.destroy();
+          }
+          const ctx = document.getElementById('toppingsChart').getContext('2d');
+          chartInstance = new Chart(ctx, config);
+        } catch (err) {
+          console.error('Error al renderizar el gráfico:', err);
+        }
+      }
+
+      /**
+       * Renderiza las filas de la tabla inferior con formato de brecha.
+       */
+      function renderTable(rows) {
+        dataTableBody.innerHTML = '';
+
+        if (!rows.length) {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td colspan="6" class="px-4 sm:px-6 py-8 text-center text-slate-500">Sin resultados para el filtro actual.</td>';
+          dataTableBody.appendChild(tr);
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        rows.forEach((row, index) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50 transition';
+
+          let gapBadgeClass = 'bg-slate-100 text-slate-700';
+          let gapFormatted = '0';
+
+          if (row.gap > 0) {
+            gapBadgeClass = 'bg-blue-50 text-blue-700 border border-blue-200';
+            gapFormatted = `+${row.gap} (H)`;
+          } else if (row.gap < 0) {
+            gapBadgeClass = 'bg-rose-50 text-rose-700 border border-rose-200';
+            gapFormatted = `+${Math.abs(row.gap)} (M)`;
+          }
+
+          tr.innerHTML = `
+            <td class="px-4 sm:px-6 py-3 text-slate-400 font-medium">${index + 1}</td>
+            <td class="px-4 sm:px-6 py-3 font-semibold text-slate-900">${row.topping}</td>
+            <td class="px-4 sm:px-6 py-3 text-right font-bold text-slate-900">${row.total}</td>
+            <td class="px-4 sm:px-6 py-3 text-right text-blue-700 font-medium">${row.male}</td>
+            <td class="px-4 sm:px-6 py-3 text-right text-rose-600 font-medium">${row.female}</td>
+            <td class="px-4 sm:px-6 py-3 text-right">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${gapBadgeClass}">
+                ${gapFormatted}
+              </span>
+            </td>
+          `;
+          fragment.appendChild(tr);
+        });
+
+        dataTableBody.appendChild(fragment);
+      }
+
+      /**
+       * Coordina toda la actualización visual ante cambios de estado.
+       */
+      function updateUI() {
+        syncSeriesButtons();
+        const rows = getProcessedData();
+
+        const activeCount = Object.values(state.visibleSeries).filter(Boolean).length;
+        resultCountLabel.textContent = `Mostrando ${rows.length} de ${RAW_DATA.length} ingredientes · ${activeCount} serie(s) activa(s)`;
+
+        renderChart(rows);
+        renderTable(rows);
+      }
+
+      /**
+       * Restablece búsqueda, ordenamiento y series visibles a su estado inicial.
+       */
+      function resetAllFilters() {
+        state.search = '';
+        state.sortBy = 'total_desc';
+        state.visibleSeries = {
+          total: true,
+          male: true,
+          female: true,
+        };
+        searchInput.value = '';
+        sortSelect.value = 'total_desc';
+        updateUI();
+      }
+
+      // Listeners de interacción
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value || '';
+        updateUI();
+      });
+
+      sortSelect.addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        updateUI();
+      });
+
+      seriesButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-series');
+          if (!key) return;
+          state.visibleSeries[key] = !state.visibleSeries[key];
+          updateUI();
+        });
+      });
+
+      resetFiltersBtn.addEventListener('click', resetAllFilters);
+      emptyResetBtn.addEventListener('click', resetAllFilters);
+
+      // Reajustar rotación de etiquetas al cambiar ancho de pantalla
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          renderChart(getProcessedData());
+        }, 150);
+      });
+
+      // Inicialización
+      renderKPIs(RAW_DATA);
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
