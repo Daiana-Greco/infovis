@@ -310,4 +310,583 @@
       padding: 0.95rem 2.2rem;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 12px 30
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease 0.45s, transform 0.25s ease;
+    }
+
+    .w-cta:hover {
+      transform: scale(1.04) !important;
+      background: #ffffff;
+    }
+
+    .tap-zone {
+      position: absolute;
+      top: 4.5rem;
+      bottom: 0;
+      width: 28%;
+      z-index: 5;
+      cursor: pointer;
+    }
+    .tap-prev { left: 0; }
+    .tap-next { right: 0; }
+
+    .wrapped-hint {
+      position: absolute;
+      bottom: 1.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.6rem;
+      background: #ffffff;
+      border: 1px solid var(--borde);
+      color: var(--petroleo);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .replay-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(24, 24, 27, 0.06);
+    }
+
+    /* =========================================
+       ESTILOS ORIGINALES DE LA PÁGINA
+       ========================================= */
+    header {
+      background: radial-gradient(circle at 15% 20%, var(--terracota-suave) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 25%, var(--petroleo-suave) 0%, transparent 45%),
+                  var(--bg-page);
+      border-bottom: 1px solid var(--borde);
+      padding: 4.5rem 1.5rem 4rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--petroleo);
+      background: #ffffff;
+      border: 1px solid var(--borde);
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.4rem;
+    }
+
+    header h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.3rem, 5.2vw, 3.65rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+      margin: 0 auto 1.25rem;
+      color: var(--tinta);
+    }
+
+    header h1 .acento-1 {
+      color: var(--terracota);
+      font-style: italic;
+    }
+
+    header h1 .acento-2 {
+      color: var(--petroleo);
+      text-decoration: underline;
+      text-decoration-color: rgba(29, 78, 95, 0.25);
+      text-underline-offset: 6px;
+      text-decoration-thickness: 3px;
+    }
+
+    header p.subtitulo {
+      max-width: 670px;
+      margin: 0 auto 2.5rem;
+      font-size: 1.08rem;
+      color: var(--tinta-suave);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 1.2rem 1rem;
+      text-align: left;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(24, 24, 27, 0.05);
+    }
+
+    .kpi-num {
+      display: block;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--tinta);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-num.terracota { color: var(--terracota); }
+    .kpi-num.petroleo { color: var(--petroleo); }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--tinta-suave);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .intro-box {
+      background: var(--bg-card);
+      border: 1px solid var(--borde);
+      border-left: 5px solid var(--terracota);
+      border-radius: 12px;
+      padding: 1.5rem 1.85rem;
+    }
+
+    .intro-box p {
+      color: var(--tinta-suave);
+      font-size: 0.98rem;
+    }
+
+    .intro-box strong {
+      color: var(--tinta);
+    }
+
+    .chart-section {
+      background: var(--bg-card);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 2.25rem;
+      box-shadow: 0 6px 24px rgba(24, 24, 27, 0.03);
+    }
+
+    .chart-header {
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .chart-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracota);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .chart-header h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--tinta);
+      margin-bottom: 0.45rem;
+      line-height: 1.25;
+    }
+
+    .chart-header p {
+      font-size: 0.95rem;
+      color: var(--tinta-suave);
+    }
+
+    .embed-wrapper {
+      width: 100%;
+      margin-top: 1.25rem;
+    }
+
+    .placeholder-slot {
+      border: 1.5px dashed #cfc7bc;
+      background: #fcfbf9;
+      border-radius: 12px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--tinta-suave);
+      font-size: 0.92rem;
+    }
+
+    .placeholder-slot strong {
+      color: var(--petroleo);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.25rem 1.5rem 3rem;
+      border-top: 1px solid var(--borde);
+      font-size: 0.86rem;
+      color: var(--tinta-suave);
+    }
+
+    footer strong {
+      color: var(--tinta);
+    }
+  </style>
+</head>
+<body class="wrapped-open">
+
+  <!-- OPENING ESTILO SPOTIFY WRAPPED -->
+  <div id="wrapped-overlay" role="dialog" aria-label="Resumen animado del chat">
+    <div class="wrapped-progress-wrap" id="wrapped-bars">
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+
+    <div class="wrapped-topbar">
+      <span>Chat Wrapped · 2023–2026</span>
+      <button class="wrapped-skip" id="btn-skip" type="button">Saltar intro →</button>
+    </div>
+
+    <div class="tap-zone tap-prev" id="tap-prev" title="Anterior"></div>
+    <div class="tap-zone tap-next" id="tap-next" title="Siguiente"></div>
+
+    <!-- Slide 1 -->
+    <div class="wrapped-slide slide-1 active">
+      <div class="w-kicker">39 meses · Una historia en mensajes</div>
+      <h2 class="w-title">De <em>“Buen día mami”</em><br />a <em>“Ma, me transferís”</em></h2>
+      <p class="w-sub">Nuestro chat de WhatsApp, contado como un resumen de película.</p>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="wrapped-slide slide-2">
+      <div class="w-kicker">Entre octubre de 2023 y diciembre de 2026</div>
+      <div class="w-big-num" data-target="15529" data-format="int">0</div>
+      <p class="w-sub">mensajes compartidos entre la primaria, la secundaria y los primeros pasos hacia la autonomía.</p>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="wrapped-slide slide-3">
+      <div class="w-kicker">¿Quién habló más?</div>
+      <h2 class="w-title">Una dupla con<br />ritmos distintos</h2>
+      <div class="w-split">
+        <div class="w-stat-pill">
+          <strong data-target="65.6" data-format="pct">0 %</strong>
+          <span>Mami</span>
+        </div>
+        <div class="w-stat-pill">
+          <strong data-target="34.4" data-format="pct">0 %</strong>
+          <span>Bautuno</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="wrapped-slide slide-4">
+      <div class="w-kicker">Cómo fue cambiando el chat</div>
+      <h2 class="w-title">Las frases que nos resumen</h2>
+      <div class="w-bubbles">
+        <div class="w-bubble bauti">
+          <small>Bautuno · 2023</small>
+          Buen día mami, ¿me llevás a fútbol?
+        </div>
+        <div class="w-bubble mami">
+          <small>Mami · 2024–2025</small>
+          ¿Hiciste la tarea? Avisame cuando llegues.
+        </div>
+        <div class="w-bubble bauti">
+          <small>Bautuno · 2026</small>
+          Ma, me transferís?
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="wrapped-slide slide-5">
+      <div class="w-kicker">Todo listo</div>
+      <h2 class="w-title">Ahora sí,<br />entrá a los datos</h2>
+      <p class="w-sub">9 categorías temáticas, evolución mensual y el pulso día por día de nuestra conversación.</p>
+      <button class="w-cta" id="btn-enter" type="button">Explorar los gráficos →</button>
+    </div>
+
+    <div class="wrapped-hint">Tocá a los costados para avanzar o retroceder</div>
+  </div>
+
+  <!-- PÁGINA PRINCIPAL -->
+  <header>
+    <span class="badge">Visualización de Datos Personales · ECD 2026</span>
+    <h1>De <span class="acento-1">“Buen día mami”</span> a <span class="acento-2">“Ma, me transferís”</span></h1>
+    <p class="subtitulo">
+      Evolución del chat de WhatsApp entre madre e hijo (2023–2026): cómo 15.529 mensajes retratan el paso de la primaria a la secundaria y los primeros pasos hacia la autonomía.
+    </p>
+
+    <div class="kpis">
+      <div class="kpi-card">
+        <span class="kpi-num" data-target="15529" data-format="int">0</span>
+        <span class="kpi-label">Mensajes analizados</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-num terracota" data-target="65.6" data-format="pct">0 %</span>
+        <span class="kpi-label">Enviados por Mami</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-num petroleo" data-target="34.4" data-format="pct">0 %</span>
+        <span class="kpi-label">Enviados por Bautuno</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-num">2023–2026</span>
+        <span class="kpi-label">39 meses de conversación</span>
+      </div>
+    </div>
+
+    <button class="replay-btn" id="btn-replay" type="button">▶ Ver opening de nuevo</button>
+  </header>
+
+  <main>
+    <section class="intro-box">
+      <p>
+        <strong>Sobre los datos:</strong> Este proyecto analiza el historial completo del chat personal entre <strong>Mami</strong> y <strong>Bautuno</strong> entre octubre de 2023 y diciembre de 2026. Todos los mensajes fueron anonimizados y clasificados en 9 categorías temáticas para observar cómo cambia el vínculo cotidiano a medida que crece.
+      </p>
+    </section>
+
+    <!-- GRÁFICO 1: DATAWRAPPER -->
+    <section class="chart-section" id="grafico-1">
+      <div class="chart-header">
+        <span class="chart-tag">01 · Evolución temática (Datawrapper)</span>
+      </div>
+      <div class="embed-wrapper">
+        <div style="min-height:376px" id="datawrapper-vis-6lv6p">
+          <script type="text/javascript" src="https://datawrapper.dwcdn.net/6lv6p/embed.js" charset="utf-8" data-target="#datawrapper-vis-6lv6p"></script>
+          <noscript><img src="https://datawrapper.dwcdn.net/6lv6p/full.png" alt="De que hablabamos y de que hablamos? (Stacked Bars)" /></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRÁFICO 2: FLOURISH -->
+    <section class="chart-section" id="grafico-2">
+      <div class="chart-header">
+        <span class="chart-tag">02 · Volumen e iniciativa en el tiempo (Flourish)</span>
+      </div>
+      <div class="embed-wrapper">
+        <div class="flourish-embed flourish-chart" data-src="visualisation/31216640">
+          <noscript><img src="https://public.flourish.studio/visualisation/31216640/thumbnail" width="100%" alt="chart visualization" /></noscript>
+        </div>
+        <div class="flourish-fallback" data-for="visualisation/31216640">
+          <a href="https://public.flourish.studio/visualisation/31216640/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31216640/visualisation.json?ref=embed-script</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRÁFICO 3: RAWGRAPHS -->
+    <section class="chart-section" id="grafico-3">
+      <div class="chart-header">
+        <span class="chart-tag">03 · Anatomía del intercambio (RAWGraphs)</span>
+        <h2>¿Quién inicia cada tema y en qué formato nos comunicamos?</h2>
+        <p>
+          Flujo entre emisor, categoría temática y formato del mensaje (texto, multimedia/audio o enlace).
+        </p>
+      </div>
+      <div class="embed-wrapper">
+        <!-- PEGÁ ACÁ EL SVG O IMAGEN EXPORTADA DE RAWGRAPHS -->
+        <div class="placeholder-slot">
+          Espacio reservado para la visualización de <strong>RAWGraphs</strong>.<br />
+          Integrá acá el archivo <code>.svg</code> o <code>&lt;img&gt;</code> generado.
+        </div>
+      </div>
+    </section>
+
+    <!-- GRÁFICO 4: HEATMAP POR DÍA Y TEMA (FLOURISH) -->
+    <section class="chart-section" id="grafico-4">
+      <div class="chart-header">
+        <span class="chart-tag">04 · Mapa de calor por día y tema (Flourish)</span>
+        <h2>¿Qué temas se hablan más según el día de la semana?</h2>
+        <p>
+          Intensidad de mensajes por categoría temática a lo largo de los días de la semana.
+        </p>
+      </div>
+      <div class="embed-wrapper">
+        <div class="flourish-embed flourish-heatmap" data-src="visualisation/31226124">
+          <noscript><img src="https://public.flourish.studio/visualisation/31226124/thumbnail" width="100%" alt="heatmap visualization" /></noscript>
+        </div>
+        <div class="flourish-fallback" data-for="visualisation/31226124">
+          <a href="https://public.flourish.studio/visualisation/31226124/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31226124/visualisation.json?ref=embed-script</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Proyecto desarrollado por <strong>Daiana Greco</strong> · Especialización en Ciencia de Datos (ITBA) · 2026
+  </footer>
+
+  <script src="https://public.flourish.studio/resources/embed.js"></script>
+  <script>
+    (() => {
+      const overlay = document.getElementById('wrapped-overlay');
+      const slides = Array.from(document.querySelectorAll('.wrapped-slide'));
+      const fills = Array.from(document.querySelectorAll('.progress-fill'));
+      const btnSkip = document.getElementById('btn-skip');
+      const btnEnter = document.getElementById('btn-enter');
+      const btnReplay = document.getElementById('btn-replay');
+      const tapPrev = document.getElementById('tap-prev');
+      const tapNext = document.getElementById('tap-next');
+
+      const SLIDE_DURATION = 4200;
+      let current = 0;
+      let timer = null;
+      let headerKpisAnimated = false;
+
+      function animateNumber(el, duration = 1150) {
+        if (!el || !el.dataset.target) return;
+        if (el._rafId) cancelAnimationFrame(el._rafId);
+
+        const target = parseFloat(el.dataset.target);
+        const format = el.dataset.format;
+        const startTime = performance.now();
+
+        const step = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const currentVal = target * eased;
+
+          if (format === 'int') {
+            el.textContent = Math.round(currentVal).toLocaleString('es-AR');
+          } else if (format === 'pct') {
+            el.textContent = currentVal.toFixed(1).replace('.', ',') + ' %';
+          }
+
+          if (progress < 1) {
+            el._rafId = requestAnimationFrame(step);
+          }
+        };
+
+        el._rafId = requestAnimationFrame(step);
+      }
+
+      function animateSlideCounters(slideEl) {
+        if (!slideEl) return;
+        slideEl.querySelectorAll('[data-target]').forEach((el) => {
+          animateNumber(el, 1250);
+        });
+      }
+
+      function animateHeaderKpis() {
+        if (headerKpisAnimated) return;
+        headerKpisAnimated = true;
+        document.querySelectorAll('.kpis [data-target]').forEach((el) => {
+          animateNumber(el, 1100);
+        });
+      }
+
+      function updateBars(index) {
+        fills.forEach((fill, i) => {
+          fill.style.transition = 'none';
+          if (i < index) {
+            fill.style.width = '100%';
+          } else if (i > index) {
+            fill.style.width = '0%';
+          } else {
+            fill.style.width = '0%';
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                fill.style.transition = `width ${SLIDE_DURATION}ms linear`;
+                fill.style.width = '100%';
+              });
+            });
+          }
+        });
+      }
+
+      function showSlide(index) {
+        if (index >= slides.length) {
+          closeWrapped();
+          return;
+        }
+        if (index < 0) index = 0;
+        current = index;
+
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        updateBars(current);
+        animateSlideCounters(slides[current]);
+
+        clearTimeout(timer);
+        if (current < slides.length - 1) {
+          timer = setTimeout(() => showSlide(current + 1), SLIDE_DURATION);
+        }
+      }
+
+      function openWrapped() {
+        document.body.classList.add('wrapped-open');
+        overlay.classList.remove('hidden');
+        showSlide(0);
+      }
+
+      function closeWrapped() {
+        clearTimeout(timer);
+        overlay.classList.add('hidden');
+        document.body.classList.remove('wrapped-open');
+        animateHeaderKpis();
+      }
+
+      tapNext.addEventListener('click', () => showSlide(current + 1));
+      tapPrev.addEventListener('click', () => showSlide(current - 1));
+      btnSkip.addEventListener('click', closeWrapped);
+      btnEnter.addEventListener('click', closeWrapped);
+      btnReplay.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        openWrapped();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (overlay.classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight') showSlide(current + 1);
+        if (e.key === 'ArrowLeft') showSlide(current - 1);
+        if (e.key === 'Escape') closeWrapped();
+      });
+
+      // Si el usuario entra a los KPIs por scroll sin haber cerrado el overlay
+      const kpisEl = document.querySelector('.kpis');
+      if (kpisEl && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting) && overlay.classList.contains('hidden')) {
+            animateHeaderKpis();
+            observer.disconnect();
+          }
+        }, { threshold: 0.25 });
+        observer.observe(kpisEl);
+      }
+
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>
