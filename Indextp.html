@@ -533,6 +533,57 @@
       margin-top: 1.25rem;
     }
 
+    /* --- OPCIÓN 2: CHIPS Y NOTA EDITORIAL EN GRÁFICO 02 --- */
+    .insight-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.35rem;
+    }
+
+    .insight-chip {
+      background: #fcfbf9;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+    }
+
+    .insight-chip .chip-kicker {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--tinta-suave);
+      margin-bottom: 0.15rem;
+    }
+
+    .insight-chip strong {
+      display: block;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--tinta);
+      line-height: 1.2;
+    }
+
+    .insight-chip.terracota strong { color: var(--terracota); }
+    .insight-chip.petroleo strong { color: var(--petroleo); }
+
+    .insight-chip span:last-child {
+      font-size: 0.8rem;
+      color: var(--tinta-suave);
+    }
+
+    .editorial-note {
+      margin-top: 1.1rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--borde);
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--tinta);
+    }
+
     .placeholder-slot {
       border: 1.5px dashed #cfc7bc;
       background: #fcfbf9;
@@ -704,6 +755,29 @@
           <a href="https://public.flourish.studio/visualisation/31216640/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31216640/visualisation.json?ref=embed-script</a>
         </div>
       </div>
+
+      <!-- OPCIÓN 2: CHIPS DE BRECHA Y CIERRE EDITORIAL -->
+      <div class="insight-strip" aria-label="Indicadores clave del volumen mensual">
+        <div class="insight-chip terracota">
+          <span class="chip-kicker">Pico máximo</span>
+          <strong>Dic 2025</strong>
+          <span>732 de Mami · 311 de Bautuno</span>
+        </div>
+        <div class="insight-chip petroleo">
+          <span class="chip-kicker">Mes más parejo</span>
+          <strong>Nov 2024</strong>
+          <span>Brecha de 40 msgs (78 vs. 38)</span>
+        </div>
+        <div class="insight-chip">
+          <span class="chip-kicker">Share de Mami</span>
+          <strong>69,0 % → 63,3 %</strong>
+          <span>De 2024 a 2026: más ida y vuelta</span>
+        </div>
+      </div>
+
+      <p class="editorial-note">
+        “El volumen total se multiplicó año a año, pero la proporción se emparejó: a medida que crece, el chat deja de ser solo aviso y se vuelve diálogo.”
+      </p>
     </section>
 
     <!-- GRÁFICO 3: RAWGRAPHS -->
@@ -724,10 +798,10 @@
       </div>
     </section>
 
-    <!-- GRÁFICO 4: HEATMAP POR DÍA Y TEMA (FLOURISH) -->
+    <!-- GRÁFICO 4: HEATMAP HISTÓRICO POR AÑO, DÍA Y TEMA (FLOURISH) -->
     <section class="chart-section" id="grafico-4">
       <div class="chart-header">
-        <span class="chart-tag">04 · Mapa de calor por día y tema (Flourish)</span>
+        <span class="chart-tag">04 · Mapa de calor histórico por año (Flourish)</span>
       </div>
       <div class="embed-wrapper">
         <div class="flourish-embed flourish-heatmap" data-src="visualisation/31226124">
@@ -869,7 +943,6 @@
         if (e.key === 'Escape') closeWrapped();
       });
 
-      // Si el usuario entra a los KPIs por scroll sin haber cerrado el overlay
       const kpisEl = document.querySelector('.kpis');
       if (kpisEl && 'IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
