@@ -533,7 +533,18 @@
       margin-top: 1.25rem;
     }
 
-    /* --- OPCIÓN 2: CHIPS Y NOTA EDITORIAL EN GRÁFICO 02 --- */
+    .tableauPlaceholder {
+      width: 100% !important;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .tableauPlaceholder img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
     .insight-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -742,10 +753,54 @@
       </div>
     </section>
 
-    <!-- GRÁFICO 2: FLOURISH -->
+    <!-- GRÁFICO 2: PERFILES TEMÁTICOS POR EMISOR (TABLEAU PUBLIC) -->
     <section class="chart-section" id="grafico-2">
       <div class="chart-header">
-        <span class="chart-tag">02 · Volumen e iniciativa en el tiempo (Flourish)</span>
+        <span class="chart-tag">02 · Perfiles temáticos por emisor (Tableau Public)</span>
+        <h2>¿Cómo se reparte cada tema dentro de lo que manda cada uno?</h2>
+        <p>
+          Comparación porcentual por emisor con etiquetas directas y paleta terracota/petróleo.
+        </p>
+      </div>
+      <div class="embed-wrapper">
+        <div class='tableauPlaceholder' id='viz1797559729233' style='position: relative'>
+          <noscript>
+            <a href='#'>
+              <img alt='Perfiles Temáticos por EmisorMami · Bautuno ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;tp&#47;tpdai&#47;Hoja1&#47;1_rss.png' style='border: none' />
+            </a>
+          </noscript>
+          <object class='tableauViz' style='display:none;'>
+            <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+            <param name='embed_code_version' value='3' />
+            <param name='site_root' value='' />
+            <param name='name' value='tpdai&#47;Hoja1' />
+            <param name='tabs' value='no' />
+            <param name='toolbar' value='yes' />
+            <param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;tp&#47;tpdai&#47;Hoja1&#47;1.png' />
+            <param name='animate_transition' value='yes' />
+            <param name='display_static_image' value='yes' />
+            <param name='display_spinner' value='yes' />
+            <param name='display_overlay' value='yes' />
+            <param name='display_count' value='yes' />
+            <param name='language' value='es-ES' />
+          </object>
+        </div>
+        <script type='text/javascript'>
+          var divElement = document.getElementById('viz1797559729233');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+          vizElement.style.width = '100%';
+          vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
+      </div>
+    </section>
+
+    <!-- GRÁFICO 3: FLOURISH -->
+    <section class="chart-section" id="grafico-3">
+      <div class="chart-header">
+        <span class="chart-tag">03 · Volumen e iniciativa en el tiempo (Flourish)</span>
       </div>
       <div class="embed-wrapper">
         <div class="flourish-embed flourish-chart" data-src="visualisation/31216640">
@@ -756,12 +811,10 @@
         </div>
       </div>
 
-      <!-- OPCIÓN 2: CHIPS DE BRECHA Y CIERRE EDITORIAL -->
       <div class="insight-strip" aria-label="Indicadores clave del volumen mensual">
         <div class="insight-chip terracota">
           <span class="chip-kicker">Pico máximo</span>
           <strong>Dic 2025</strong>
-          <span>Chau primaria!</span>
           <span>732 de Mami · 311 de Bautuno</span>
         </div>
         <div class="insight-chip petroleo">
@@ -781,10 +834,10 @@
       </p>
     </section>
 
-    <!-- GRÁFICO 3: RAWGRAPHS -->
-    <section class="chart-section" id="grafico-3">
+    <!-- GRÁFICO 4: RAWGRAPHS -->
+    <section class="chart-section" id="grafico-4">
       <div class="chart-header">
-        <span class="chart-tag">03 · Anatomía del intercambio (RAWGraphs)</span>
+        <span class="chart-tag">04 · Anatomía del intercambio (RAWGraphs)</span>
         <h2>¿Quién inicia cada tema y en qué formato nos comunicamos?</h2>
         <p>
           Flujo entre emisor, categoría temática y formato del mensaje (texto, multimedia/audio o enlace).
@@ -799,10 +852,10 @@
       </div>
     </section>
 
-    <!-- GRÁFICO 4: HEATMAP HISTÓRICO POR AÑO, DÍA Y TEMA (FLOURISH) -->
-    <section class="chart-section" id="grafico-4">
+    <!-- GRÁFICO 5: HEATMAP HISTÓRICO POR AÑO, DÍA Y TEMA (FLOURISH) -->
+    <section class="chart-section" id="grafico-5">
       <div class="chart-header">
-        <span class="chart-tag">04 · Mapa de calor histórico por año (Flourish)</span>
+        <span class="chart-tag">05 · Mapa de calor histórico por año (Flourish)</span>
       </div>
       <div class="embed-wrapper">
         <div class="flourish-embed flourish-heatmap" data-src="visualisation/31226124">
